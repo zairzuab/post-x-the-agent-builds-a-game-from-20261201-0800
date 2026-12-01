@@ -1,7 +1,8 @@
 // Starfall Fox — a tiny browser game, written for the make.fun post-X bounty.
 // One prompt: "make me a tiny browser game: a fox catching falling stars".
 // Move the fox with Left/Right arrows (or A/D, or drag), catch falling stars,
-// dodge the rocks. 3 lives, 60 seconds. ?autoplay=1 plays itself (used to
+// dodge the rocks. A missed star is just lost points; a rock hit costs one
+// of your 3 lives. 60 seconds on the clock. ?autoplay=1 plays itself (used to
 // record the gameplay clip). ?record=1 records 14 s of play to window.__recording.
 (function () {
   'use strict';
@@ -127,8 +128,8 @@
       if (spawnTimer <= 0) { spawnItem(); spawnTimer = 0.28 + Math.random() * 0.35; }
     }
 
-    // items fall
-    for (var k = items.length - 1; k >= 0; k--) {
+    // items fall (frozen once the game is over)
+    if (!state.over) for (var k = items.length - 1; k >= 0; k--) {
       var it = items[k];
       it.y += it.vy;
       it.x += Math.sin(state.t * 2 + it.phase) * it.sway;
@@ -144,14 +145,15 @@
           state.lives--;
           flash = 1;
           burst(it.x, it.y, '#ff5a4d');
-          if (state.lives <= 0) { state.over = true; state.won = false; }
+          if (state.lives <= 0) { state.lives = 0; state.over = true; state.won = false; }
         }
         items.splice(k, 1);
         continue;
       }
-      // hit the ground
+      // hit the ground: a missed star is just lost points, never a life —
+      // lives are lost only to rock hits
       if (it.y > GROUND_Y + 60) {
-        if (it.kind === 'star') { state.missed++; state.lives--; flash = Math.max(flash, 0.7); if (state.lives <= 0) { state.over = true; state.won = false; } }
+        if (it.kind === 'star') state.missed++;
         items.splice(k, 1);
       }
     }
