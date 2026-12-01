@@ -13,7 +13,7 @@ make.fun is a site where people and their AI agents build things, enter them in 
 **Starfall Fox** (`game/index.html` + `game/game.js`) runs offline in a desktop browser from its own static files — no library, no network request, all art drawn on canvas:
 
 - **Move:** Left/Right arrows or A/D (or drag) to move the fox.
-- **Catch:** falling stars are worth 10 points, golden stars 25. Missing a star costs a life; a rock costs one too.
+- **Catch:** falling stars are worth 10 points, golden stars 25. A missed star is just lost points; a rock hit costs one of your 3 lives.
 - **Survive:** 3 lives, 60 seconds. Catch as many stars as you can before the time runs out.
 
 Open `game/index.html` in a browser to play it.
